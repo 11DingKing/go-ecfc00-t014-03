@@ -1,0 +1,9 @@
+# Build artifacts & local state kept out of the image context.
+data/
+*.md
+Makefile
+.git/
+.gitignore
+**/*_test.go
+**/*.test
+**/cover.out
