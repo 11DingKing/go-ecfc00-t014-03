@@ -412,6 +412,9 @@ func (s *Service) Backfill(terminalID string) (int, error) {
 // applyReceipt idempotently applies a cached task acknowledgement.
 func (s *Service) applyReceipt(r *Receipt) error {
 	t := s.store.Task(r.TaskID)
+	if t == nil {
+		return fmt.Errorf("task %s not found", r.TaskID)
+	}
 	switch {
 	case r.Completed:
 		if t.Status == domain.TaskStatusInProgress {
